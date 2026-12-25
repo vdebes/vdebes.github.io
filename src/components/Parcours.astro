@@ -70,7 +70,7 @@ const certifications: { nom: string; par: string; url?: string }[] = [
 		<div class="t">
 			<h1>{T.h1}</h1>
 			<p class="standfirst">{T.chapo}</p>
-			<p><a class="cv" href={`/cv/cv-vincent-debes-${lang}.pdf`} download>{T.cv}</a></p>
+			<p><a class="cv" href={`/cv/cv-vincent-debes-${lang}.pdf`} download>{T.cv}</a> <a class="cv-md" href={`/cv/cv-vincent-debes-${lang}.md`} download>Markdown</a></p>
 		</div>
 	</div>
 
@@ -122,5 +122,6 @@ const certifications: { nom: string; par: string; url?: string }[] = [
 
 <style>
 	.cv { display: inline-block; padding: .55em 1em; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; }
+	.cv-md { margin-left: 1em; color: var(--muted); }
 	.cv:hover, .cv:focus-visible { background: var(--accent); color: #fff; }
 </style>

@@ -12,7 +12,7 @@ const T = {
 		meta: ['Parcours', 'Tech lead backend', '12 ans', 'de PHP / Symfony'],
 		h1: 'Une seconde carrière, construite sur les fondamentaux.',
 		chapo: "Six ans comme agent commercial indépendant dans l'outillage, puis une reconversion à 35 ans : bootcamp, deux ans d'alternance, et du code en production dès la première semaine. J'ai choisi le backend parce que c'est le moteur qui m'intéresse, pas la carrosserie.",
-		surPage: 'Sur cette page', contact: 'Contact', enBref: 'En bref',
+		cv: 'Télécharger mon CV (PDF)', surPage: 'Sur cette page', contact: 'Contact', enBref: 'En bref',
 		sections: ['Expériences', 'Formation', 'Certifications'],
 		bref: [
 			'Architecture : hexagonale, DDD, CQRS, ADR.',
@@ -34,7 +34,7 @@ const T = {
 		meta: ['Background', 'Backend tech lead', '12 years', 'of PHP / Symfony'],
 		h1: 'A second career, built on the fundamentals.',
 		chapo: 'Six years as an independent sales agent in the tool industry, then a career change in my mid-thirties: a bootcamp, a two-year apprenticeship, and production code from week one. I chose backend because I care about the engine, not the bodywork.',
-		surPage: 'On this page', contact: 'Contact', enBref: 'In short',
+		cv: 'Download my resume (PDF)', surPage: 'On this page', contact: 'Contact', enBref: 'In short',
 		sections: ['Experience', 'Education', 'Certifications'],
 		bref: [
 			'Architecture: hexagonal, DDD, CQRS, ADRs.',
@@ -70,6 +70,7 @@ const certifications: { nom: string; par: string; url?: string }[] = [
 		<div class="t">
 			<h1>{T.h1}</h1>
 			<p class="standfirst">{T.chapo}</p>
+			<p><a class="cv" href={`/cv/cv-vincent-debes-${lang}.pdf`} download>{T.cv}</a></p>
 		</div>
 	</div>
 
@@ -118,3 +119,8 @@ const certifications: { nom: string; par: string; url?: string }[] = [
 		</div>
 	</div>
 </Base>
+
+<style>
+	.cv { display: inline-block; padding: .55em 1em; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; }
+	.cv:hover, .cv:focus-visible { background: var(--accent); color: #fff; }
+</style>

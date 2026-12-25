@@ -23,6 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# éditeur et agents locaux
+# fichiers locaux (éditeur, agents)
 .vscode/
 AGENTS.md

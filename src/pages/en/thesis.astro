@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { tempsDeLecture } from '../../lib/lecture';
+
+const chapitres = (await getCollection('memoire')).sort((a, b) => a.data.order - b.data.order);
+const total = chapitres.reduce((s, c) => s + tempsDeLecture(c.body), 0);
+const plan = [
+	['Abstract and introduction', 'Context, the problem addressed, the proposed approach.'],
+	['1. Maintainability and technical debt', 'Defining, assessing and managing technical debt; guidelines for maintainable code.'],
+	['2. Frameworks', 'CodeIgniter, and Symfony as its replacement.'],
+	['3. Beyond frameworks', 'The limits of frameworks, and hexagonal architecture as a solution.'],
+	['Conclusion', 'Conclusion and bibliography.'],
+];
+---
+<Base title="The Role of Frameworks in Technical Debt — 2017 thesis" section="memoire" lang="en"
+	traductions={{ fr: '/memoire/', en: '/en/thesis/' }}
+	description="Bachelor's thesis submitted in 2017, on the responsibility of frameworks in technical debt. Full text in French.">
+	<section class="hero">
+		<span class="label">Bachelor's thesis · 2017</span>
+		<h1>The role of frameworks <span>in technical debt.</span></h1>
+		<div class="intro">
+			<div class="label">This text</div>
+			<div class="txt">
+				<p>Written in 2016, during the apprenticeship that followed my career change. The starting point was a real back office built on CodeIgniter, which had become hard to evolve. The question: how much of that technical debt is the framework's responsibility?</p>
+				<p>The answer it proposes: isolate the business logic at the core of a hexagonal architecture, so that the framework becomes a mere implementation detail. Nine years later, with AI generating more and more code, that answer matters more than ever.</p>
+				<p>Reread in 2026, it contains mistakes: confused concepts, wrong dates, reasoning I would no longer defend. I left them in and flagged them in “2026 note” boxes.</p>
+				<p><b>The full text is currently available in French only</b> (five chapters, about {total} minutes of reading). An English translation will follow.</p>
+				<p><a href="/memoire/">Read the thesis in French →</a></p>
+			</div>
+		</div>
+		<div class="years">2017 <span>→ 2026</span></div>
+	</section>
+
+	<div class="table">
+		<div class="row head"><span>No.</span><span>Chapter</span><span class="time">Reading</span></div>
+		{chapitres.map((c, i) => (
+			<a class="row" href={`/memoire/${c.id}/`} hreflang="fr">
+				<span class="n">{String(c.data.order).padStart(2, '0')}</span>
+				<span class="title">{plan[i]?.[0] ?? c.data.title}<small>{plan[i]?.[1]} (French)</small></span>
+				<span class="time">{tempsDeLecture(c.body)} min</span>
+			</a>
+		))}
+	</div>
+</Base>

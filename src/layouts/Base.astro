@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/inter-tight/wght.css';
+import '@fontsource-variable/inter-tight/wght-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { ROUTES, UI, autre, type Lang } from '../lib/i18n';
+
+type Section = 'accueil' | 'memoire' | 'articles' | 'parcours';
+interface Props {
+	title: string;
+	description?: string;
+	section?: Section;
+	lang?: Lang;
+	/** Adresse de cette page dans chaque langue, quand une traduction existe. */
+	traductions?: Partial<Record<Lang, string>>;
+	/** Cible du bouton de langue quand la page n'a pas de traduction exacte. */
+	bascule?: string;
+}
+const { title, description, section, lang = 'fr', traductions = {}, bascule } = Astro.props;
+const ui = UI[lang];
+const autreLang = autre(lang);
+const lienAutreLangue = traductions[autreLang] ?? bascule ?? ROUTES.accueil[autreLang];
+const canonique = new URL(Astro.url.pathname, Astro.site);
+const courant = (s: Section) => (section === s ? 'page' : undefined);
+---
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonique} />
+		{Object.entries(traductions).map(([l, href]) => <link rel="alternate" hreflang={l} href={new URL(href, Astro.site)} />)}
+		<link rel="alternate" type="application/rss+xml" title="Vincent Debes" href={ROUTES.rss[lang]} />
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:url" content={canonique} />
+		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+	</head>
+	<body>
+		<header class="site-header"><div class="wrap">
+			<a class="name" href={ROUTES.accueil[lang]}>Vincent Debes</a>
+			<div class="role">{ui.role}</div>
+			<nav>
+				<a href={ROUTES.memoire[lang]} aria-current={courant('memoire')}>{ui.nav.memoire}</a>
+				<a href={`${ROUTES.accueil[lang]}#index`}>{ui.nav.index}</a>
+				<a href={ROUTES.parcours[lang]} aria-current={courant('parcours')}>{ui.nav.parcours}</a>
+				<a href={`${ROUTES.accueil[lang]}#a-propos`}>{ui.nav.apropos}</a>
+				<a class="lang" href={lienAutreLangue} hreflang={autreLang} lang={autreLang} title={ui.autreLangue}>{ui.autreLangueCourt}</a>
+			</nav>
+		</div></header>
+		<main class="wrap"><slot /></main>
+		<footer class="site-footer"><div class="wrap">
+			<span>© {new Date().getFullYear()} Vincent Debes</span>
+			<span><a href="https://www.linkedin.com/in/vincent-d-1973aa8a/">LinkedIn</a> · <a href="https://github.com/vdebes">GitHub</a> · <a href={ROUTES.rss[lang]}>RSS</a></span>
+		</div></footer>
+	</body>
+</html>

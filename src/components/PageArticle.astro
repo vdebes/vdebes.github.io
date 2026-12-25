@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { CLASSES, formatDate, langue, url, type Article } from '../lib/articles';
+import { tempsDeLecture } from '../lib/lecture';
+import { UI } from '../lib/i18n';
+
+interface Props { article: Article; precedent?: Article; suivant?: Article; liens: Article[]; traduction?: Article; }
+const { article, precedent, suivant, liens, traduction } = Astro.props;
+const lang = langue(article);
+const ui = UI[lang].article;
+const { Content, headings } = await render(article);
+const sommaire = headings.filter((h) => h.depth === 2);
+const type = UI[lang].types[article.data.type];
+const archive = article.data.type === 'archive';
+const num = (a: Article) => String(a.data.parcours).padStart(2, '0');
+const traductions = { [lang]: url(article), ...(traduction ? { [langue(traduction)]: url(traduction) } : {}) };
+---
+<Base title={`${article.data.title} — Vincent Debes`} description={article.data.description} section="articles" lang={lang} traductions={traductions}>
+	<div class="a-head">
+		<div class="meta">
+			<span class="label">{article.data.parcours ? `${ui.parcours} · ${num(article)}` : (article.data.serie ?? type)}</span><br />
+			{ui.type} <b class={CLASSES[article.data.type]}>{type}</b><br />
+			{liens.length > 0 && <>{ui.repondA} <b>{liens.map(num).join(', ')}</b><br /></>}
+			{archive ? ui.ecrit : ui.publie} <b>{formatDate(article.data.date, lang)}</b><br />
+			{ui.lecture} <b>{tempsDeLecture(article.body)} min</b>
+		</div>
+		<div class="t">
+			<h1>{article.data.title}</h1>
+			<p class="standfirst">{article.data.description}</p>
+		</div>
+	</div>
+
+	<div class="a-body">
+		<aside class="a-toc">
+			{sommaire.length > 0 && (<><span class="label">{ui.sommaire}</span><ol>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></>)}
+			{liens.length > 0 && (<><span class="label">{ui.appuie}</span><ol>{liens.map((l) => <li><a href={url(l)}>{num(l)} · {l.data.title}</a></li>)}</ol></>)}
+		</aside>
+		<article class="prose">
+			{archive && (
+				<p class="avertissement-2026">
+					{ui.archive(formatDate(article.data.date, lang))}
+					{article.data.inacheve && <> {ui.inacheve}</>}
+					{article.data.traduitDe && <> {ui.traduit[article.data.traduitDe]}</>}
+				</p>
+			)}
+			{article.data.enBref.length > 0 && (
+				<div class="tldr"><span class="label">{ui.enBref}</span><ul>{article.data.enBref.map((p) => <li>{p}</li>)}</ul></div>
+			)}
+			<Content />
+			{(precedent || suivant) && (
+				<nav class="series-nav">
+					{precedent ? <a href={url(precedent)}><span class="label">← {num(precedent)}</span>{precedent.data.title}</a> : <span></span>}
+					{suivant ? <a class="next" href={url(suivant)}><span class="label">{num(suivant)} →</span>{suivant.data.title}</a> : <span></span>}
+				</nav>
+			)}
+		</article>
+	</div>
+</Base>

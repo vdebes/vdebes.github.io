@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Carte des dépendances : A fortement couplé, B faiblement couplé">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
+  <rect width="640" height="400" fill="#fff"/>
+  <g stroke="#111" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="442" y1="62" x2="354" y2="94"/>
+    <line x1="284" y1="122" x2="198" y2="146"/>
+    <line x1="442" y1="155" x2="200" y2="155"/>
+    <line x1="448" y1="230" x2="346" y2="135"/>
+    <line x1="448" y1="325" x2="193" y2="172"/>
+    <line x1="442" y1="340" x2="200" y2="340"/>
+  </g>
+  <g fill="#f5f6fa" stroke="#111" stroke-width="1.5">
+    <circle cx="475" cy="62" r="34"/><circle cx="318" cy="105" r="34"/><circle cx="475" cy="155" r="34"/>
+    <circle cx="475" cy="245" r="34"/><circle cx="475" cy="340" r="34"/><circle cx="165" cy="340" r="34"/>
+  </g>
+  <circle cx="165" cy="155" r="34" fill="#2b4eff"/>
+  <g font-size="20" font-weight="700" text-anchor="middle"><text x="165" y="162" fill="#fff">A</text><text x="165" y="347" fill="#111">B</text></g>
+  <g font-size="13" fill="#777"><text x="40" y="215">A : fortement couplé</text><text x="40" y="395">B : faiblement couplé</text></g>
+</svg>

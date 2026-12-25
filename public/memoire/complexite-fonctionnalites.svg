@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Complexité selon le nombre de fonctionnalités, code couplé contre code découplé">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
+  <rect width="640" height="400" fill="#fff"/>
+  <g stroke="#111" stroke-width="1.5" marker-end="url(#a)"><line x1="70" y1="340" x2="70" y2="30"/><line x1="70" y1="340" x2="600" y2="340"/></g>
+  <text x="335" y="372" font-size="14" text-anchor="middle" fill="#444">Nombre de fonctionnalités</text>
+  <text x="38" y="185" font-size="14" text-anchor="middle" fill="#444" transform="rotate(-90 38 185)">Complexité</text>
+  <path d="M85,320 C200,300 260,280 320,262 S430,190 470,140 S540,60 570,40" fill="none" stroke="#ff7a2b" stroke-width="3"/>
+  <path d="M85,305 C160,290 230,285 320,280 S480,270 570,262" fill="none" stroke="#2b4eff" stroke-width="3"/>
+  <g font-size="14" font-weight="600"><text x="400" y="120" fill="#ff7a2b">Couplé</text><text x="500" y="252" fill="#2b4eff">Découplé</text></g>
+</svg>

@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# vdebes.github.io
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Blog de Vincent Debes : ce que l'IA change réellement au développement logiciel, et le mémoire de 2017 sur la place du framework dans la dette technique.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Site statique construit avec [Astro](https://astro.build).
 
-## 🚀 Project Structure
+## Commandes
 
-Inside of your Astro project, you'll see the following folders and files:
+| Commande | Effet |
+|---|---|
+| `npm install` | Installe les dépendances |
+| `npm run dev` | Lance le site en local |
+| `npm run build` | Génère le site dans `dist/` |
+| `npm run preview` | Sert localement le site généré |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Langues
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Le français est à la racine (`/`, `/parcours/`, `/memoire/`), l'anglais sous `/en/` (`/en/`, `/en/background/`, `/en/thesis/`). Le bouton FR / EN mène à la traduction de la page quand elle existe, sinon à l'accueil de l'autre langue. Les textes de l'interface sont dans `src/lib/i18n.ts`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Écrire
 
-Any static assets, like images, can be placed in the `public/` directory.
+- **Articles** : un fichier Markdown par article, dans `src/content/articles/fr/` ou `src/content/articles/en/`. Le nom du fichier devient l'adresse de l'article. Deux traductions d'un même article partagent la même `cle`. Les champs de l'en-tête sont décrits dans `src/content.config.ts` ; `brouillon: true` masque un article.
+- **Mémoire 2017** : `src/content/memoire/`, un fichier par chapitre ; schémas dans `public/memoire/`.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+La page d'accueil se construit à partir du contenu : le parcours et les grilles de décision n'apparaissent qu'une fois des articles publiés.

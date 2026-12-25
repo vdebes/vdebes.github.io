@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { tempsDeLecture } from '../../lib/lecture';
+
+const chapitres = (await getCollection('memoire')).sort((a, b) => a.data.order - b.data.order);
+const total = chapitres.reduce((s, c) => s + tempsDeLecture(c.body), 0);
+---
+<Base title="La place du framework dans la dette technique — Mémoire 2017" section="memoire" traductions={{ fr: '/memoire/', en: '/en/thesis/' }}
+	description="Mémoire de fin d'études présenté en 2017, republié tel quel.">
+	<section class="hero">
+		<span class="label">Mémoire de fin d'études · 2017</span>
+		<h1>La place du framework <span>dans la dette technique.</span></h1>
+		<div class="intro">
+			<div class="label">Ce texte</div>
+			<div class="txt">
+				<p>Écrit en 2016, pendant l'alternance qui a suivi ma reconversion, et présenté début 2017 pour valider mon diplôme. Republié tel quel : seules les fautes d'orthographe ont été corrigées, et les éléments permettant d'identifier l'entreprise ont été retirés.</p>
+				<p>Relu en 2026 avec douze ans de recul, il contient des erreurs : des concepts confondus, des dates fausses, des raisonnements que je ne soutiendrais plus. Je les ai laissées, et signalées dans des encadrés « Note 2026 ».</p>
+				<p>Cinq chapitres, environ {total} minutes de lecture.</p>
+			</div>
+		</div>
+		<div class="years">2017 <span>→ 2026</span></div>
+	</section>
+
+	<div class="table">
+		<div class="row head"><span>N°</span><span>Chapitre</span><span class="time">Lecture</span></div>
+		{chapitres.map((c) => (
+			<a class="row" href={`/memoire/${c.id}/`}>
+				<span class="n">{String(c.data.order).padStart(2, '0')}</span>
+				<span class="title">{c.data.title}<small>{c.data.description}</small></span>
+				<span class="time">{tempsDeLecture(c.body)} min</span>
+			</a>
+		))}
+	</div>
+</Base>

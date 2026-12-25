@@ -1,0 +1,6 @@
+---
+import PageArticle from '../../components/PageArticle.astro';
+import { cheminsArticles } from '../../lib/routes-articles';
+export const getStaticPaths = () => cheminsArticles('fr');
+---
+<PageArticle {...Astro.props} />

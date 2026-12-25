@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import { POSTES_FR, POSTES_EN } from '../lib/parcours';
+import { ROUTES, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const T = {
+	fr: {
+		title: 'Parcours — Vincent Debes',
+		description: "Tech lead backend, douze ans de PHP / Symfony. Architecture hexagonale, qualité logicielle, ingénierie augmentée par l'IA.",
+		meta: ['Parcours', 'Tech lead backend', '12 ans', 'de PHP / Symfony'],
+		h1: 'Une seconde carrière, construite sur les fondamentaux.',
+		chapo: "Six ans comme agent commercial indépendant dans l'outillage, puis une reconversion à 35 ans : bootcamp, deux ans d'alternance, et du code en production dès la première semaine. J'ai choisi le backend parce que c'est le moteur qui m'intéresse, pas la carrosserie.",
+		surPage: 'Sur cette page', contact: 'Contact', enBref: 'En bref',
+		sections: ['Expériences', 'Formation', 'Certifications'],
+		bref: [
+			'Architecture : hexagonale, DDD, CQRS, ADR.',
+			'Qualité : stratégie de tests, TDD / BDD, analyse statique, intégration continue, migrations de versions majeures.',
+			'IA : ingénierie augmentée au quotidien, sur du code de production — agents, serveurs MCP, skills sur mesure.',
+			'Transmission : encadrement, coding dojos, ateliers, règles de code partagées.',
+		],
+		formation: [
+			['2015 — 2017', 'Bac+4 Développement web full-stack', '· en alternance'],
+			['2014', 'Bootcamp développeur web', ''],
+			['1997 — 2001', 'BTS Commerce international, puis Bac+4 Marketing international', ''],
+		],
+		langues: 'Langues : français (langue maternelle), anglais (professionnel).',
+		postes: POSTES_FR,
+	},
+	en: {
+		title: 'Background — Vincent Debes',
+		description: 'Backend tech lead, twelve years of PHP / Symfony. Hexagonal architecture, software quality, AI-augmented engineering.',
+		meta: ['Background', 'Backend tech lead', '12 years', 'of PHP / Symfony'],
+		h1: 'A second career, built on the fundamentals.',
+		chapo: 'Six years as an independent sales agent in the tool industry, then a career change in my mid-thirties: a bootcamp, a two-year apprenticeship, and production code from week one. I chose backend because I care about the engine, not the bodywork.',
+		surPage: 'On this page', contact: 'Contact', enBref: 'In short',
+		sections: ['Experience', 'Education', 'Certifications'],
+		bref: [
+			'Architecture: hexagonal, DDD, CQRS, ADRs.',
+			'Quality: testing strategy, TDD / BDD, static analysis, continuous integration, major version migrations.',
+			'AI: AI-augmented engineering every day, on production code — agents, MCP servers, custom skills.',
+			'Knowledge sharing: mentoring, coding dojos, workshops, shared coding guidelines.',
+		],
+		formation: [
+			['2015 — 2017', "Bachelor's degree (4 years), full-stack web development", '· apprenticeship'],
+			['2014', 'Web developer bootcamp', ''],
+			['1997 — 2001', "Higher national diploma in international trade, then bachelor's degree in international marketing", ''],
+		],
+		langues: 'Languages: French (native), English (professional working proficiency).',
+		postes: POSTES_EN,
+	},
+}[lang];
+const ancres = ['experiences', 'formation', 'certifications'];
+---
+<Base title={T.title} description={T.description} section="parcours" lang={lang} traductions={ROUTES.parcours}>
+	<div class="a-head">
+		<div class="meta">
+			<span class="label">{T.meta[0]}</span><br />
+			{T.meta[1]}<br />
+			<b>{T.meta[2]}</b> {T.meta[3]}
+		</div>
+		<div class="t">
+			<h1>{T.h1}</h1>
+			<p class="standfirst">{T.chapo}</p>
+		</div>
+	</div>
+
+	<div class="a-body">
+		<aside class="a-toc">
+			<span class="label">{T.surPage}</span>
+			<ol>{T.sections.map((s, i) => <li><a href={`#${ancres[i]}`}>{s}</a></li>)}</ol>
+			<span class="label">{T.contact}</span>
+			<ol>
+				<li><a href="https://www.linkedin.com/in/vincent-d-1973aa8a/">LinkedIn</a></li>
+				<li><a href="https://github.com/vdebes">GitHub</a></li>
+			</ol>
+		</aside>
+
+		<div class="prose">
+			<div class="tldr"><span class="label">{T.enBref}</span><ul>{T.bref.map((b) => <li>{b}</li>)}</ul></div>
+
+			<h2 id="experiences">{T.sections[0]}</h2>
+			<div class="timeline">
+				{T.postes.map((p) => (
+					<div class="poste">
+						<div class="periode">{p.periode}</div>
+						<div>
+							<h3>{p.role} <span>· {p.ou}</span></h3>
+							<p class="contexte">{p.contexte}</p>
+							{p.apports.length > 0 && <ul>{p.apports.map((a) => <li set:html={a} />)}</ul>}
+						</div>
+					</div>
+				))}
+			</div>
+
+			<h2 id="formation">{T.sections[1]}</h2>
+			<div class="timeline">
+				{T.formation.map(([periode, titre, precision]) => (
+					<div class="poste"><div class="periode">{periode}</div><div><h3>{titre} {precision && <span>{precision}</span>}</h3></div></div>
+				))}
+			</div>
+
+			<h2 id="certifications">{T.sections[2]}</h2>
+			<ul>
+				<li>AI Fluency: Framework &amp; Foundations</li>
+				<li>Claude Code in Action</li>
+				<li>Introduction to Model Context Protocol</li>
+				<li>Introduction to agent skills</li>
+			</ul>
+			<p>{T.langues}</p>
+		</div>
+	</div>
+</Base>

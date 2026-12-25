@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { tempsDeLecture } from '../../lib/lecture';
+
+export async function getStaticPaths() {
+	const chapitres = (await getCollection('memoire')).sort((a, b) => a.data.order - b.data.order);
+	return chapitres.map((chapitre, i) => ({
+		params: { id: chapitre.id },
+		props: { chapitre, chapitres, precedent: chapitres[i - 1], suivant: chapitres[i + 1] },
+	}));
+}
+
+const { chapitre, chapitres, precedent, suivant } = Astro.props;
+const { Content, headings } = await render(chapitre);
+// Sommaire interne : les deux premiers niveaux de titres du chapitre.
+const niveaux = headings.filter((h) => h.depth >= 2);
+const min = Math.min(...niveaux.map((h) => h.depth));
+const sommaire = niveaux.filter((h) => h.depth <= min + 1);
+---
+<Base title={`${chapitre.data.title} — Mémoire 2017`} description={chapitre.data.description} section="memoire" bascule="/en/thesis/">
+	<div class="a-head">
+		<div class="meta">
+			<span class="label">Mémoire 2017 · Chapitre {chapitre.data.order} / {chapitres.length}</span><br />
+			Lecture <b>{tempsDeLecture(chapitre.body)} min</b><br />
+			Texte original, <b>2017</b>
+		</div>
+		<div class="t">
+			<h1>{chapitre.data.title}</h1>
+			<p class="standfirst">{chapitre.data.description}</p>
+		</div>
+	</div>
+
+	<div class="a-body">
+		<aside class="a-toc">
+			<span class="label">Le mémoire</span>
+			<ol>
+				{chapitres.map((c) => (
+					<li><a href={`/memoire/${c.id}/`} aria-current={c.id === chapitre.id ? 'page' : undefined}>{c.data.title}</a></li>
+				))}
+			</ol>
+			{sommaire.length > 0 && (
+				<>
+					<span class="label">Dans ce chapitre</span>
+					<ol>
+						{sommaire.map((h) => (
+							<li class={h.depth > min ? 'd4' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>
+						))}
+					</ol>
+				</>
+			)}
+		</aside>
+
+		<article class="prose">
+			<p class="avertissement-2026">Écrit en 2016, pendant mon alternance de développeur. Le texte est laissé tel quel ; les encadrés <b>Note 2026</b> signalent ce qui est faux ou a vieilli.</p>
+			<Content />
+			<nav class="series-nav">
+				{precedent
+					? <a href={`/memoire/${precedent.id}/`}><span class="label">← Chapitre précédent</span>{precedent.data.title}</a>
+					: <a href="/memoire/"><span class="label">← Sommaire</span>Le mémoire</a>}
+				{suivant
+					? <a class="next" href={`/memoire/${suivant.id}/`}><span class="label">Chapitre suivant →</span>{suivant.data.title}</a>
+					: <a class="next" href="/memoire/"><span class="label">Sommaire →</span>Le mémoire</a>}
+			</nav>
+		</article>
+	</div>
+</Base>

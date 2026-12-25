@@ -15,11 +15,23 @@ const total = chapitres.reduce((s, c) => s + tempsDeLecture(c.body), 0);
 			<div class="label">Ce texte</div>
 			<div class="txt">
 				<p>Écrit en 2016, pendant l'alternance qui a suivi ma reconversion, et présenté début 2017 pour valider mon diplôme. Republié tel quel : seules les fautes d'orthographe ont été corrigées, et les éléments permettant d'identifier l'entreprise ont été retirés.</p>
-				<p>Relu en 2026 avec douze ans de recul, il contient des erreurs : des concepts confondus, des dates fausses, des raisonnements que je ne soutiendrais plus. Je les ai laissées, et signalées dans des encadrés « Note 2026 ».</p>
+				<p>Relu en 2026 avec dix ans de recul, il contient des erreurs : des concepts confondus, des dates fausses, des raisonnements que je ne soutiendrais plus. Je les ai laissées, et signalées dans des encadrés « Note 2026 ».</p>
 				<p>Cinq chapitres, environ {total} minutes de lecture.</p>
 			</div>
 		</div>
 		<div class="years">2017 <span>→ 2026</span></div>
+	</section>
+
+	<section class="a-body" id="preface">
+		<h2 class="label" style="grid-column: span 4; font-weight: 400; margin: 0; padding-top: .4rem;">Préface 2026</h2>
+		<div class="prose">
+			<p>Pendant plus de deux ans, j'ai maintenu et fait évoluer une application écrite par un développeur junior, sous la pression de délais extrêmement serrés. L'implémentation était naïve : le but était que ça marche, pas que ce soit maintenable. Des questions revenaient sans cesse : pourquoi est-ce si compliqué ? Pourquoi tant de bugs ? Pourquoi le moindre changement prend-il autant de temps ?</p>
+			<p>À côté de moi, mes collègues travaillaient sur des projets neufs et avançaient beaucoup plus vite. J'en ai longtemps conclu que j'étais moins bon qu'eux. Avec le recul, je me dis que nous faisions deux métiers presque différents.</p>
+			<p>Mon premier réflexe a été de me demander comment ne pas reproduire les mêmes erreurs. Je ne développais pas pour moi, mais pour ceux qui viendraient après, et je ne voulais pas leur laisser ce que je n'aurais pas aimé recevoir (<em>Boy Scout Rule</em>). L'entreprise avait investi dans ce logiciel, et je voulais l'aider à capitaliser sur cet investissement, avec un code clair, maintenable, capable d'évoluer.</p>
+			<p>Ce n'est qu'ensuite que j'en suis venu à cette conclusion : il fallait aussi se détacher du framework, pour mettre le savoir de l'entreprise à l'abri des changements technologiques. Je proposais l'architecture hexagonale, sans l'avoir jamais pratiquée.</p>
+			<p>Ce mémoire suit ce cheminement. C'est le travail d'un apprenti en reconversion, avec ses erreurs et ses approximations. Je les assume.</p>
+			<p>Aujourd'hui, cette architecture, je la pratique. J'y vois des bénéfices que je ne soupçonnais pas à l'époque, par manque de maturité.</p>
+		</div>
 	</section>
 
 	<div class="table">

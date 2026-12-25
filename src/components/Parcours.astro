@@ -52,6 +52,13 @@ const T = {
 	},
 }[lang];
 const ancres = ['experiences', 'formation', 'certifications'];
+const certifications: { nom: string; par: string; url?: string }[] = [
+	{ nom: 'AI Coding Crash Course', par: 'AI Hero (Matt Pocock), 2026', url: '/certifications/ai-coding-crash-course.png' },
+	{ nom: 'AI Fluency: Framework & Foundations', par: 'Anthropic' },
+	{ nom: 'Claude Code in Action', par: 'Anthropic' },
+	{ nom: 'Introduction to Model Context Protocol', par: 'Anthropic' },
+	{ nom: 'Introduction to agent skills', par: 'Anthropic' },
+];
 ---
 <Base title={T.title} description={T.description} section="parcours" lang={lang} traductions={ROUTES.parcours}>
 	<div class="a-head">
@@ -103,10 +110,9 @@ const ancres = ['experiences', 'formation', 'certifications'];
 
 			<h2 id="certifications">{T.sections[2]}</h2>
 			<ul>
-				<li>AI Fluency: Framework &amp; Foundations</li>
-				<li>Claude Code in Action</li>
-				<li>Introduction to Model Context Protocol</li>
-				<li>Introduction to agent skills</li>
+				{certifications.map((c) => (
+					<li>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.nom}</a> : c.nom} · {c.par}</li>
+				))}
 			</ul>
 			<p>{T.langues}</p>
 		</div>

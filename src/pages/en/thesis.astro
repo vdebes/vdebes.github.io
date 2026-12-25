@@ -22,14 +22,24 @@ const plan = [
 		<div class="intro">
 			<div class="label">This text</div>
 			<div class="txt">
-				<p>Written in 2016, during the apprenticeship that followed my career change. The starting point was a real back office built on CodeIgniter, which had become hard to evolve. The question: how much of that technical debt is the framework's responsibility?</p>
-				<p>The answer it proposes: isolate the business logic at the core of a hexagonal architecture, so that the framework becomes a mere implementation detail. Nine years later, with AI generating more and more code, that answer matters more than ever.</p>
-				<p>Reread in 2026, it contains mistakes: confused concepts, wrong dates, reasoning I would no longer defend. I left them in and flagged them in “2026 note” boxes.</p>
-				<p><b>The full text is currently available in French only</b> (five chapters, about {total} minutes of reading). An English translation will follow.</p>
-				<p><a href="/memoire/">Read the thesis in French →</a></p>
+				<p>Written in 2016, during the apprenticeship that followed my career change, and submitted in early 2017 to complete my degree. Republished as is: only spelling mistakes have been corrected, and anything that could identify the company has been removed.</p>
+				<p>Reread in 2026 with ten years of hindsight, it contains mistakes: confused concepts, wrong dates, reasoning I would no longer defend. I left them in, and flagged them in “Note 2026” boxes.</p>
+				<p>Five chapters, about {total} minutes of reading, in French.</p>
 			</div>
 		</div>
 		<div class="years">2017 <span>→ 2026</span></div>
+	</section>
+
+	<section class="a-body" id="preface">
+		<h2 class="label" style="grid-column: span 4; font-weight: 400; margin: 0; padding-top: .4rem;">2026 preface</h2>
+		<div class="prose">
+			<p>For more than two years, I maintained and extended an application written by a junior developer, under the pressure of extremely tight deadlines. The implementation was naive: the goal was to make it work, not to make it maintainable. The same questions kept coming back: why is this so complicated? Why so many bugs? Why does the smallest change take so long?</p>
+			<p>Next to me, my colleagues were working on brand-new projects and moving much faster. For a long time, I concluded that I wasn't as good as they were. Looking back, I think we were doing two almost different jobs.</p>
+			<p>My first reflex was to ask myself how not to repeat the same mistakes. I wasn't writing code for myself, but for those who would come after me, and I didn't want to leave them something I wouldn't have liked to be handed (the Boy Scout Rule). The company had invested in this software, and I wanted to help it build on that investment, with code that was clear, maintainable and able to evolve.</p>
+			<p>Only later did I come to this conclusion: the code also had to be detached from the framework, to keep the company's knowledge safe from technological change. I proposed hexagonal architecture, without ever having practised it.</p>
+			<p>This thesis follows that path. It is the work of an apprentice in the middle of a career change, with its mistakes and approximations. I own them.</p>
+			<p>Today, I do practise that architecture. I see benefits in it that I didn't suspect back then, for lack of maturity.</p>
+		</div>
 	</section>
 
 	<div class="table">

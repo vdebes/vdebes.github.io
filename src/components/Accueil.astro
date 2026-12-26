@@ -33,6 +33,7 @@ const T = {
 		memoireLigne: ['Mémoire', 'La place du framework dans la dette technique', "Mémoire de fin d'études, en cinq chapitres."],
 		aproposTitre: 'À propos',
 		apropos: "Tech lead backend, douze ans de PHP / Symfony. J'y suis venu par reconversion, après six ans comme agent commercial indépendant dans l'outillage. Je défends une idée simple : un code qui se lit comme une spécification, testé par son comportement, avec le métier isolé du framework. L'IA ne change pas cette conviction ; elle la rend urgente.",
+		origine: "« Ne confondez pas vitesse et précipitation » : je tiens cette phrase de mon maître de jiu-jitsu, quand j'avais vingt ans. Ce n'est pas une invitation à ralentir, mais à accélérer avec maîtrise.",
 		dl: [
 			['Pratiques', 'DDD · TDD / ATDD · architecture hexagonale · tests de comportement'],
 			['Sujets', 'IA et cycle de développement · qualité logicielle · transmission'],
@@ -64,6 +65,7 @@ const T = {
 		memoireLigne: ['Thesis', 'The Role of Frameworks in Technical Debt', 'Bachelor’s thesis, five chapters, in French.'],
 		aproposTitre: 'About',
 		apropos: "Backend tech lead, twelve years of PHP / Symfony. I came to software through a career change, after six years as an independent sales agent in the tool industry. I stand for a simple idea: code that reads like a specification, tested through its behaviour, with the business logic isolated from the framework. AI doesn't change that conviction; it makes it urgent.",
+		origine: "“Don't mistake speed for haste”: I got this line from my jiu-jitsu teacher when I was twenty. It is not an invitation to slow down, but to speed up with control.",
 		dl: [
 			['Practices', 'DDD · TDD / ATDD · hexagonal architecture · behaviour testing'],
 			['Topics', 'AI and the development lifecycle · software quality · knowledge sharing'],
@@ -183,6 +185,7 @@ const pastilles = ['t-constat', 't-grille', 't-solution'];
 		<h2>{T.aproposTitre}</h2>
 		<div class="txt">
 			<p>{T.apropos}</p>
+			<p>{T.origine}</p>
 			<dl>{T.dl.map(([dt, dd]) => <><dt>{dt}</dt><dd>{dd}</dd></>)}</dl>
 			<p><a href={ROUTES.parcours[lang]}>{T.parcoursComplet}</a> · <a href="https://www.linkedin.com/in/vincent-d-1973aa8a/">LinkedIn</a> · <a href="https://github.com/vdebes">GitHub</a></p>
 		</div>
